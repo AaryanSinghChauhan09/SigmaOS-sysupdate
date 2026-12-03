@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-omarchy-update — Omarchy-style system updater.
 //!
 //! Models update channels, available-update detection, transactional

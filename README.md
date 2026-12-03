@@ -1,6 +1,6 @@
 # SigmaOS-omarchy-update
 
-Update manager for SigmaOS inspired by Omarchy Linux
+Update manager for SigmaOS SigmaOS-native component
 
 - **Category:** Utilities
 - **Engine:** update_manager
