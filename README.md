@@ -1,4 +1,4 @@
-# SigmaOS-omarchy-update
+# SigmaOS-sysupdate
 
 Update manager for SigmaOS SigmaOS-native component
 

@@ -1,50 +1,50 @@
-# SigmaOS-SigmaOS-omarchy-update Component Wiki
+# SigmaOS-SigmaOS-sysupdate Component Wiki
 
 ## Overview
-SigmaOS-SigmaOS-omarchy-update provides System update manager for the SigmaOS operating system. It demonstrates the subsystem and integration within the SigmaOS ecosystem, following the principles of clear abstraction and deterministic initialization.
+SigmaOS-SigmaOS-sysupdate provides System update manager for the SigmaOS operating system. It demonstrates the subsystem and integration within the SigmaOS ecosystem, following the principles of clear abstraction and deterministic initialization.
 
 ## Principles
 - Single Responsibility
-- SigmaOS-omarchy-update Abstraction
-- Fail-Fast on SigmaOS-omarchy-update Initialization Errors
-- Deterministic SigmaOS-omarchy-update Setup
-- Clear Abstraction Over SigmaOS-omarchy-update APIs
-- Composition over Inheritance for SigmaOS-omarchy-update extensions
+- SigmaOS-sysupdate Abstraction
+- Fail-Fast on SigmaOS-sysupdate Initialization Errors
+- Deterministic SigmaOS-sysupdate Setup
+- Clear Abstraction Over SigmaOS-sysupdate APIs
+- Composition over Inheritance for SigmaOS-sysupdate extensions
 
 ## Architecture
-SigmaOS-SigmaOS-omarchy-update follows a SigmaOS-omarchy-update pattern:
-- **SigmaOS-omarchy-update Core**: Provides SigmaOS-omarchy-update support, SigmaOS-omarchy-update management, and SigmaOS-omarchy-update tracking
-- **Management**: Supports SigmaOS-omarchy-update management, SigmaOS-omarchy-update configuration, and SigmaOS-omarchy-update lifecycle
-- **Tracking**: Supports SigmaOS-omarchy-update status, SigmaOS-omarchy-update tracking, and SigmaOS-omarchy-update lifecycle
-- **Error Handling**: Fail-fast on invalid SigmaOS-omarchy-update configurations or unsupported SigmaOS-omarchy-update types
+SigmaOS-SigmaOS-sysupdate follows a SigmaOS-sysupdate pattern:
+- **SigmaOS-sysupdate Core**: Provides SigmaOS-sysupdate support, SigmaOS-sysupdate management, and SigmaOS-sysupdate tracking
+- **Management**: Supports SigmaOS-sysupdate management, SigmaOS-sysupdate configuration, and SigmaOS-sysupdate lifecycle
+- **Tracking**: Supports SigmaOS-sysupdate status, SigmaOS-sysupdate tracking, and SigmaOS-sysupdate lifecycle
+- **Error Handling**: Fail-fast on invalid SigmaOS-sysupdate configurations or unsupported SigmaOS-sysupdate types
 
 ## API
 The component provides the following public APIs:
--  - Manage a SigmaOS-omarchy-update by given configuration
--  - Register a SigmaOS-omarchy-update by given name
--  - Get SigmaOS-omarchy-update status and SigmaOS-omarchy-update availability
--  - Track SigmaOS-omarchy-update management and SigmaOS-omarchy-update tracking
-- Error types for SigmaOS-omarchy-update failure scenarios or unsupported SigmaOS-omarchy-update types
+-  - Manage a SigmaOS-sysupdate by given configuration
+-  - Register a SigmaOS-sysupdate by given name
+-  - Get SigmaOS-sysupdate status and SigmaOS-sysupdate availability
+-  - Track SigmaOS-sysupdate management and SigmaOS-sysupdate tracking
+- Error types for SigmaOS-sysupdate failure scenarios or unsupported SigmaOS-sysupdate types
 
 ## Test Structure (Arrange-Act-ASSERT)
 All tests follow the AAA pattern:
-1. **Arrange**: Set up test environment with specific SigmaOS-omarchy-update configuration
-2. **Act**: Execute the code under test (SigmaOS-omarchy-update init, SigmaOS-omarchy-update management)
-3. **Assert**: Verify the expected SigmaOS-omarchy-update results
+1. **Arrange**: Set up test environment with specific SigmaOS-sysupdate configuration
+2. **Act**: Execute the code under test (SigmaOS-sysupdate init, SigmaOS-sysupdate management)
+3. **Assert**: Verify the expected SigmaOS-sysupdate results
 
 Example:
 
 
 ## Development
 - Follows Rust best practices with 
-- SigmaOS-omarchy-update initialization is best-effort; gracefully degrades on unsupported configurations
-- Comprehensive error types for all SigmaOS-omarchy-update failure scenarios
-- Unit tests provided for SigmaOS-omarchy-update management and configuration
-- Integration tests for full SigmaOS-omarchy-update system with actual SigmaOS-omarchy-update integration
+- SigmaOS-sysupdate initialization is best-effort; gracefully degrades on unsupported configurations
+- Comprehensive error types for all SigmaOS-sysupdate failure scenarios
+- Unit tests provided for SigmaOS-sysupdate management and configuration
+- Integration tests for full SigmaOS-sysupdate system with actual SigmaOS-sysupdate integration
 
 ## TODO
-- Add support for additional SigmaOS-omarchy-update types
-- Expand SigmaOS-omarchy-update capabilities (SigmaOS-omarchy-update features, SigmaOS-omarchy-update configurations, SigmaOS-omarchy-update tracking)
-- Add lifecycle features (SigmaOS-omarchy-update tracking, SigmaOS-omarchy-update lifecycle, SigmaOS-omarchy-update propagation)
-- Create integration tests with actual SigmaOS-omarchy-update systems and SigmaOS-omarchy-update integration
-- Implement SigmaOS-omarchy-update persistence and SigmaOS-omarchy-update state management
+- Add support for additional SigmaOS-sysupdate types
+- Expand SigmaOS-sysupdate capabilities (SigmaOS-sysupdate features, SigmaOS-sysupdate configurations, SigmaOS-sysupdate tracking)
+- Add lifecycle features (SigmaOS-sysupdate tracking, SigmaOS-sysupdate lifecycle, SigmaOS-sysupdate propagation)
+- Create integration tests with actual SigmaOS-sysupdate systems and SigmaOS-sysupdate integration
+- Implement SigmaOS-sysupdate persistence and SigmaOS-sysupdate state management

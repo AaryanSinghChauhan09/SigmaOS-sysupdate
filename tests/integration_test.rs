@@ -1,4 +1,4 @@
-// Integration test for SigmaOS-sigmaos-update
+// Integration test for SigmaOS-update
 // Verifies the crate builds and links as a dependency.
 #![allow(unused_imports)]
 
