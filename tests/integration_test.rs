@@ -1,8 +1,8 @@
-// Integration test for SigmaOS-omarchy-update
+// Integration test for SigmaOS-sigmaos-update
 // Verifies the crate builds and links as a dependency.
 #![allow(unused_imports)]
 
-use omarchy_update as _;
+use sigmaos_update as _;
 
 #[test]
 fn crate_links_and_runs() {

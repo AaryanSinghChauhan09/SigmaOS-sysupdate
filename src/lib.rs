@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! SigmaOS-omarchy-update — Omarchy-style system updater.
+//! SigmaOS-sigmaos-update — SigmaOS-style system updater.
 //!
 //! Models update channels, available-update detection, transactional
 //! apply (packages + migration scripts), and rollback points. Wraps the
@@ -17,14 +17,14 @@ impl Channel {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum UpdateKind {
     SystemPackage,   // pacman/sigpkg package bump
-    OmarchyComponent,// SigmaOS-omarchy-* repo update
+    SigmaOSComponent,// SigmaOS-sigmaos-* repo update
     Migration,       // one-shot config/state migration script
     Firmware,
     Dotfiles,
 }
 impl UpdateKind {
     pub fn label(self) -> &'static str {
-        match self { Self::SystemPackage=>"pkg",Self::OmarchyComponent=>"omarchy",Self::Migration=>"migrate",Self::Firmware=>"fw",Self::Dotfiles=>"dotfiles" }
+        match self { Self::SystemPackage=>"pkg",Self::SigmaOSComponent=>"sigmaos",Self::Migration=>"migrate",Self::Firmware=>"fw",Self::Dotfiles=>"dotfiles" }
     }
 }
 
@@ -66,7 +66,7 @@ impl fmt::Display for UpdateError {
 }
 impl std::error::Error for UpdateError {}
 
-pub struct OmarchyUpdate {
+pub struct SigmaOSUpdate {
     pub channel: Channel,
     pub last_check: Option<u64>,
     available: Vec<AvailableUpdate>,
@@ -74,7 +74,7 @@ pub struct OmarchyUpdate {
     snapshots: u32,
 }
 
-impl OmarchyUpdate {
+impl SigmaOSUpdate {
     pub fn new() -> Self {
         Self { channel: Channel::Stable, last_check: None, available: Vec::new(), applied: BTreeMap::new(), snapshots: 0 }
     }
@@ -141,7 +141,7 @@ impl OmarchyUpdate {
     pub fn applied(&self) -> impl Iterator<Item = &AppliedUpdate> { self.applied.values() }
 }
 
-impl Default for OmarchyUpdate {
+impl Default for SigmaOSUpdate {
     fn default() -> Self { Self::new() }
 }
 
@@ -156,10 +156,10 @@ mod tests {
 
     #[test]
     fn offer_and_channel_filter() {
-        let mut m = OmarchyUpdate::new();
+        let mut m = SigmaOSUpdate::new();
         m.channel = Channel::Stable;
         m.offer(upd("pkg-a", UpdateKind::SystemPackage, Channel::Stable));
-        m.offer(upd("beta-b", UpdateKind::OmarchyComponent, Channel::Beta));
+        m.offer(upd("beta-b", UpdateKind::SigmaOSComponent, Channel::Beta));
         m.offer(upd("pkg-c", UpdateKind::SystemPackage, Channel::Edge));
         // stable channel sees stable + (stable-only); beta/edge hidden
         assert_eq!(m.for_channel().len(), 1);
@@ -170,7 +170,7 @@ mod tests {
 
     #[test]
     fn apply_creates_snapshot() {
-        let mut m = OmarchyUpdate::new();
+        let mut m = SigmaOSUpdate::new();
         m.offer(upd("pkg-a", UpdateKind::SystemPackage, Channel::Stable));
         let snap = m.apply("pkg-a").unwrap();
         assert_eq!(snap, 1);
@@ -181,19 +181,19 @@ mod tests {
 
     #[test]
     fn wrong_channel_rejected() {
-        let mut m = OmarchyUpdate::new();
+        let mut m = SigmaOSUpdate::new();
         m.offer(upd("edge-x", UpdateKind::Firmware, Channel::Edge));
         assert!(m.apply("edge-x").is_err());
     }
 
     #[test]
     fn migration_marks_state() {
-        let mut m = OmarchyUpdate::new();
-        let mut u = upd("omarchy-2", UpdateKind::OmarchyComponent, Channel::Stable);
-        u.migration = Some("migrate-omarchy-1-to-2".into());
+        let mut m = SigmaOSUpdate::new();
+        let mut u = upd("sigmaos-2", UpdateKind::SigmaOSComponent, Channel::Stable);
+        u.migration = Some("migrate-sigmaos-1-to-2".into());
         u.requires_reboot = true;
         m.offer(u);
-        m.apply("omarchy-2").unwrap();
+        m.apply("sigmaos-2").unwrap();
         let a = m.applied().next().unwrap();
         assert_eq!(a.state, UpdateState::Migrating);
         assert!(m.needs_reboot());
@@ -201,7 +201,7 @@ mod tests {
 
     #[test]
     fn rollback_and_apply_all() {
-        let mut m = OmarchyUpdate::new();
+        let mut m = SigmaOSUpdate::new();
         m.offer(upd("a", UpdateKind::SystemPackage, Channel::Stable));
         m.offer(upd("b", UpdateKind::SystemPackage, Channel::Stable));
         assert_eq!(m.apply_all(), 2);
@@ -213,11 +213,11 @@ mod tests {
 
     #[test]
     fn check_and_status() {
-        let mut m = OmarchyUpdate::new();
+        let mut m = SigmaOSUpdate::new();
         m.offer(upd("x", UpdateKind::Dotfiles, Channel::Stable));
         assert_eq!(m.check(42), 1);
         assert_eq!(m.last_check, Some(42));
         assert!(m.status_line().contains("stable"));
-        assert!(OmarchyUpdate::new().apply("none").is_err());
+        assert!(SigmaOSUpdate::new().apply("none").is_err());
     }
 }

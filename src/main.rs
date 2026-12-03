@@ -1,27 +1,27 @@
-//! SigmaOS-omarchy-update — Omarchy updater CLI.
+//! SigmaOS-sigmaos-update — SigmaOS updater CLI.
 //!
 //! Usage:
-//!   omarchy-update status
-//!   omarchy-update channel [stable|beta|edge]
-//!   omarchy-update check
-//!   omarchy-update list
-//!   omarchy-update apply <id>
-//!   omarchy-update apply-all
-//!   omarchy-update rollback <id>
-//!   omarchy-update reboot-needed
+//!   sigmaos-update status
+//!   sigmaos-update channel [stable|beta|edge]
+//!   sigmaos-update check
+//!   sigmaos-update list
+//!   sigmaos-update apply <id>
+//!   sigmaos-update apply-all
+//!   sigmaos-update rollback <id>
+//!   sigmaos-update reboot-needed
 
-use omarchy_update::{AvailableUpdate, Channel, OmarchyUpdate, UpdateKind};
+use sigmaos_update::{AvailableUpdate, Channel, SigmaOSUpdate, UpdateKind};
 use std::process::exit;
 
-fn seed() -> OmarchyUpdate {
-    let mut m = OmarchyUpdate::new();
+fn seed() -> SigmaOSUpdate {
+    let mut m = SigmaOSUpdate::new();
     let ups = [
         ("linux", "linux", UpdateKind::SystemPackage, Channel::Stable, false, None),
         ("mesa", "mesa", UpdateKind::SystemPackage, Channel::Stable, false, None),
-        ("omarchy-core", "omarchy-core", UpdateKind::OmarchyComponent, Channel::Stable, false, Some("mig-omarchy-1.2")),
+        ("sigmaos-core", "sigmaos-core", UpdateKind::SigmaOSComponent, Channel::Stable, false, Some("mig-sigmaos-1.2")),
         ("hyprland-git", "hyprland-git", UpdateKind::SystemPackage, Channel::Beta, false, None),
         ("fw-nvme", "linux-firmware-nvme", UpdateKind::Firmware, Channel::Edge, true, None),
-        ("waybar-theme", "omarchy-waybar-theme", UpdateKind::Dotfiles, Channel::Stable, false, None),
+        ("waybar-theme", "sigmaos-waybar-theme", UpdateKind::Dotfiles, Channel::Stable, false, None),
     ];
     for (id, name, kind, ch, reboot, mig) in ups {
         m.offer(AvailableUpdate {
@@ -34,7 +34,7 @@ fn seed() -> OmarchyUpdate {
 }
 
 fn usage() -> ! {
-    eprintln!("usage: omarchy-update <status|channel|check|list|apply|apply-all|rollback|reboot-needed> [args]");
+    eprintln!("usage: sigmaos-update <status|channel|check|list|apply|apply-all|rollback|reboot-needed> [args]");
     exit(2);
 }
 
@@ -95,7 +95,7 @@ fn main() {
     } })();
 
     if let Err(e) = result {
-        eprintln!("omarchy-update: {e}");
+        eprintln!("sigmaos-update: {e}");
         exit(1);
     }
 }
