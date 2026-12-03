@@ -1,5 +1,5 @@
 [component]
-name = "SigmaOS-update"
+name = "SigmaOS-sysupdate"
 tier = 2
 stability = "beta"
 language = "rust"
