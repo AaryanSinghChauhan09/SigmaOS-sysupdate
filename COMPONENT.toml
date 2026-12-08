@@ -14,3 +14,9 @@ depends_on = ["SigmaOS-system"]
 status = "Implemented"
 test_evidence = "cargo test --offline: 6 lib + 1 integration pass; SigmaOS updater (channels stable/beta/edge, update kinds, snapshot+rollback, migration scripts, reboot detection) + working CLI"
 next_milestone = "sigpkg/pacman backend for real package ops"
+
+[consolidation]
+status = "consolidated"
+into = "SigmaOS-update"
+date = "2026-12-08"
+note = "Duplicate update-manager domain; consolidated into SigmaOS-update suite canonical (repo archived, reversible)."
