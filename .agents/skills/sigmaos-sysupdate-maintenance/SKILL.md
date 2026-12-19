@@ -1,6 +1,6 @@
 ---
 name: sigmaos-sysupdate-maintenance
-description: Maintain SigmaOS-sysupdate (system): System update manager
+description: "Maintain SigmaOS-sysupdate (system): System update manager"
 ---
 
 # SigmaOS-sysupdate Maintenance & Parity Skill
