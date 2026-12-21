@@ -7,6 +7,12 @@
 - **Provides:** `component`
 - **Depends on:** `SigmaOS-system`
 
+## Status
+
+**consolidated** — consolidated into `SigmaOS-update`
+
+Duplicate update-manager domain; consolidated into SigmaOS-update suite canonical (repo archived, reversible).
+
 ## CLI
 
 ```
