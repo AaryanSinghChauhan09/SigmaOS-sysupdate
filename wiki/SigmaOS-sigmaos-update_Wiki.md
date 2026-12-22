@@ -4,7 +4,7 @@ System update manager
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-sysupdate`
 - **Depends on:** SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
