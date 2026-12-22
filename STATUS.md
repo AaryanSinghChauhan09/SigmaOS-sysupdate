@@ -19,7 +19,7 @@
 ## 2. Connection Status (SigmaOS Fleet Interconnectivity)
 
 - **Provides:** sigmaos-sysupdate
-- **Consolidation / Suite Status:** Standalone (not part of a consolidated suite in `CONSOLIDATION.toml`)
+- **Consolidation / Suite Status:** Constituent of `update` suite (canonical: `SigmaOS-update`) per `CONSOLIDATION.toml`
 - **Fleet Control Plane (`SigmaOS`):** `tools-sigmaos.sh` Present · `AGENTS.md` Present · `COMPONENTS.toml` Registered
 - **GitHub Wiki Staging (`wiki/`):** Present & Clean
 - **Reverse Dependents (0):** None
