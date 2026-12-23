@@ -63,6 +63,14 @@ Architectural and reliability patterns inspired by mature open-source components
 2. Add comprehensive CLI integration tests covering invalid flags, stdin/stdout pipes, and non-zero failure paths.
 3. Publish shell completions, manpages, and clean `wiki/` documentation.
 
+### Debian-Track Readiness (Debian/Mint-style stability)
+
+1. **Track coverage** — system update flows must handle the Debian
+   trixie edition (`unattended-upgrades`, `apt dist-upgrade`) alongside
+   the Arch track; detect the host package backend before acting.
+2. **Verification** — exercise update paths inside the Debian live
+   image where feasible; document any desktop-session-only gaps.
+
 <!-- sigmaos-whats-next:begin -->
 
 ## What's next
