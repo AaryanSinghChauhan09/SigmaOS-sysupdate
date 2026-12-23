@@ -9,10 +9,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Component:** SigmaOS-sysupdate
 - **Description:** System update manager
 - **Implementation:** Rust — 3 source file(s), ~516 LOC + 1 shell script(s), ~78 LOC
-- **Language:** rust · **Maturity:** Implemented
+- **Language:** rust · **Maturity:** Consolidated
 - **Tests:** `tests/` present · **CI workflows:** 3
 - **Last commit:** docs(status): add Debian-track readiness section (2026-12-23)
-- **Working tree:** clean
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
@@ -25,11 +25,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 ## What's next
 
-- **Declared maturity:** `Implemented`
+- **Declared maturity:** `Consolidated`
 - **Next milestone:** sigpkg/pacman backend for real package ops
 - **Test evidence:** cargo test --offline: 6 lib + 1 integration pass; SigmaOS updater (channels stable/beta/edge, update kinds, snapshot+rollback, migration scripts, reboot detection) + working CLI
 - Declared next milestone: sigpkg/pacman backend for real package ops
-- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Verify declared maturity against `cargo test` evidence in STATUS.md; close any gap before claiming a higher tier.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 ## AI agent rules for future development
