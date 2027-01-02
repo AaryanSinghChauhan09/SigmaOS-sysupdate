@@ -1,0 +1,1 @@
+**SigmaOS-sysupdate** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-sysupdate) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-sysupdate/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
