@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! SigmaOS-update — SigmaOS updater CLI.
 //!
 //! Usage:

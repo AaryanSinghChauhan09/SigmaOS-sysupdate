@@ -5,6 +5,7 @@
 //! apply (packages + migration scripts), and rollback points. Wraps the
 //! sigpkg/pacman layer for real package ops; this is the policy engine.
 
+#![forbid(unsafe_code)]
 use std::collections::BTreeMap;
 use std::fmt;
 
