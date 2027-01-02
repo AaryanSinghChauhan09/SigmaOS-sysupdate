@@ -1,6 +1,7 @@
 ## SigmaOS-sysupdate
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-sysupdate — Development Plan
 - [SigmaOS-sigmaos-update_Wiki](SigmaOS-sigmaos-update_Wiki.md) — SigmaOS-sysupdate Component Wiki
 - [sigmaos-update_Wiki](sigmaos-update_Wiki.md) — SigmaOS-sysupdate Component Wiki
 
