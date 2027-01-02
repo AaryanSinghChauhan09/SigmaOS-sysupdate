@@ -61,7 +61,7 @@ trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "${STAGE}/DEBIAN" \
          "${STAGE}/usr/bin" \
          "${STAGE}/usr/share/doc/sigmaos-sysupdate"
-install -m 755 "target/${TARGET_SUBDIR}${PROFILE}/SigmaOS_sysupdate" \
+install -m 755 "target/${TARGET_SUBDIR}${PROFILE}/SigmaOS-sysupdate" \
         "${STAGE}/usr/bin/sigmaos-sysupdate"
 install -m 644 debian/copyright \
         "${STAGE}/usr/share/doc/sigmaos-sysupdate/copyright"
